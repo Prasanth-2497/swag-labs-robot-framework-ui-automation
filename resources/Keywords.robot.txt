@@ -1,0 +1,37 @@
+*** Settings ***
+Library    SeleniumLibrary
+Resource   Variables.robot
+
+*** Keywords ***
+Open Swag Labs
+    Open Browser    ${URL}    ${BROWSER}
+    Maximize Browser Window
+
+Login To Application
+    Input Text      id=user-name    ${USERNAME}
+    Input Password  id=password     ${PASSWORD}
+    Click Button    id=login-button
+
+Add Product To Cart
+    Click Button    xpath=//button[contains(@id,'add-to-cart')]
+
+Go To Cart
+    Click Element   class=shopping_cart_link
+
+Checkout
+    Click Button    id=checkout
+
+Enter Checkout Details
+    Input Text      id=first-name    Test
+    Input Text      id=last-name     User
+    Input Text      id=postal-code   600001
+    Click Button    id=continue
+
+Finish Order
+    Click Button    id=finish
+
+Verify Order Success
+    Page Should Contain    Thank you for your order!
+
+Close Application
+    Close Browser

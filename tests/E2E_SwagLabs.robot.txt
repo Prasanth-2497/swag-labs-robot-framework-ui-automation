@@ -1,0 +1,14 @@
+*** Settings ***
+Resource    ../resources/Keywords.robot
+Suite Setup    Open Swag Labs
+Suite Teardown Close Application
+
+*** Test Cases ***
+End To End Purchase Flow
+    Login To Application
+    Add Product To Cart
+    Go To Cart
+    Checkout
+    Enter Checkout Details
+    Finish Order
+    Verify Order Success
